@@ -9,43 +9,19 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as VerificaRouteImport } from './routes/verifica'
-import { Route as RitiroRouteImport } from './routes/ritiro'
-import { Route as RegistratiRouteImport } from './routes/registrati'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as MiePrenotazioniRouteImport } from './routes/mie-prenotazioni'
-import { Route as BoxSospesaRouteImport } from './routes/box-sospesa'
-import { Route as AssociazioniRouteImport } from './routes/associazioni'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AssociazioniRouteImport } from './routes/associazioni'
+import { Route as BoxSospesaRouteImport } from './routes/box-sospesa'
+import { Route as MiePrenotazioniRouteImport } from './routes/mie-prenotazioni'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RegistratiRouteImport } from './routes/registrati'
+import { Route as RitiroRouteImport } from './routes/ritiro'
+import { Route as SpesaSospesaRouteImport } from './routes/spesa-sospesa'
+import { Route as VerificaRouteImport } from './routes/verifica'
 
-const VerificaRoute = VerificaRouteImport.update({
-  id: '/verifica',
-  path: '/verifica',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RitiroRoute = RitiroRouteImport.update({
-  id: '/ritiro',
-  path: '/ritiro',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RegistratiRoute = RegistratiRouteImport.update({
-  id: '/registrati',
-  path: '/registrati',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MiePrenotazioniRoute = MiePrenotazioniRouteImport.update({
-  id: '/mie-prenotazioni',
-  path: '/mie-prenotazioni',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BoxSospesaRoute = BoxSospesaRouteImport.update({
-  id: '/box-sospesa',
-  path: '/box-sospesa',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AssociazioniRoute = AssociazioniRouteImport.update({
@@ -53,9 +29,39 @@ const AssociazioniRoute = AssociazioniRouteImport.update({
   path: '/associazioni',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const BoxSospesaRoute = BoxSospesaRouteImport.update({
+  id: '/box-sospesa',
+  path: '/box-sospesa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MiePrenotazioniRoute = MiePrenotazioniRouteImport.update({
+  id: '/mie-prenotazioni',
+  path: '/mie-prenotazioni',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegistratiRoute = RegistratiRouteImport.update({
+  id: '/registrati',
+  path: '/registrati',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RitiroRoute = RitiroRouteImport.update({
+  id: '/ritiro',
+  path: '/ritiro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpesaSospesaRoute = SpesaSospesaRouteImport.update({
+  id: '/spesa-sospesa',
+  path: '/spesa-sospesa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerificaRoute = VerificaRouteImport.update({
+  id: '/verifica',
+  path: '/verifica',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -67,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/registrati': typeof RegistratiRoute
   '/ritiro': typeof RitiroRoute
+  '/spesa-sospesa': typeof SpesaSospesaRoute
   '/verifica': typeof VerificaRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +84,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/registrati': typeof RegistratiRoute
   '/ritiro': typeof RitiroRoute
+  '/spesa-sospesa': typeof SpesaSospesaRoute
   '/verifica': typeof VerificaRoute
 }
 export interface FileRoutesById {
@@ -88,6 +96,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/registrati': typeof RegistratiRoute
   '/ritiro': typeof RitiroRoute
+  '/spesa-sospesa': typeof SpesaSospesaRoute
   '/verifica': typeof VerificaRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/registrati'
     | '/ritiro'
+    | '/spesa-sospesa'
     | '/verifica'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +120,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/registrati'
     | '/ritiro'
+    | '/spesa-sospesa'
     | '/verifica'
   id:
     | '__root__'
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/registrati'
     | '/ritiro'
+    | '/spesa-sospesa'
     | '/verifica'
   fileRoutesById: FileRoutesById
 }
@@ -131,51 +143,17 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RegistratiRoute: typeof RegistratiRoute
   RitiroRoute: typeof RitiroRoute
+  SpesaSospesaRoute: typeof SpesaSospesaRoute
   VerificaRoute: typeof VerificaRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/verifica': {
-      id: '/verifica'
-      path: '/verifica'
-      fullPath: '/verifica'
-      preLoaderRoute: typeof VerificaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ritiro': {
-      id: '/ritiro'
-      path: '/ritiro'
-      fullPath: '/ritiro'
-      preLoaderRoute: typeof RitiroRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/registrati': {
-      id: '/registrati'
-      path: '/registrati'
-      fullPath: '/registrati'
-      preLoaderRoute: typeof RegistratiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mie-prenotazioni': {
-      id: '/mie-prenotazioni'
-      path: '/mie-prenotazioni'
-      fullPath: '/mie-prenotazioni'
-      preLoaderRoute: typeof MiePrenotazioniRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/box-sospesa': {
-      id: '/box-sospesa'
-      path: '/box-sospesa'
-      fullPath: '/box-sospesa'
-      preLoaderRoute: typeof BoxSospesaRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/associazioni': {
@@ -185,11 +163,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AssociazioniRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/box-sospesa': {
+      id: '/box-sospesa'
+      path: '/box-sospesa'
+      fullPath: '/box-sospesa'
+      preLoaderRoute: typeof BoxSospesaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mie-prenotazioni': {
+      id: '/mie-prenotazioni'
+      path: '/mie-prenotazioni'
+      fullPath: '/mie-prenotazioni'
+      preLoaderRoute: typeof MiePrenotazioniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/registrati': {
+      id: '/registrati'
+      path: '/registrati'
+      fullPath: '/registrati'
+      preLoaderRoute: typeof RegistratiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ritiro': {
+      id: '/ritiro'
+      path: '/ritiro'
+      fullPath: '/ritiro'
+      preLoaderRoute: typeof RitiroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spesa-sospesa': {
+      id: '/spesa-sospesa'
+      path: '/spesa-sospesa'
+      fullPath: '/spesa-sospesa'
+      preLoaderRoute: typeof SpesaSospesaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verifica': {
+      id: '/verifica'
+      path: '/verifica'
+      fullPath: '/verifica'
+      preLoaderRoute: typeof VerificaRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -203,6 +223,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   RegistratiRoute: RegistratiRoute,
   RitiroRoute: RitiroRoute,
+  SpesaSospesaRoute: SpesaSospesaRoute,
   VerificaRoute: VerificaRoute,
 }
 export const routeTree = rootRouteImport
