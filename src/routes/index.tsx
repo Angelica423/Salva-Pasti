@@ -58,6 +58,7 @@ function Navbar() {
       <a href="#mappa" className={linkCls} onClick={() => setOpen(false)}>Mappa</a>
       <Link to="/associazioni" className={linkCls} onClick={() => setOpen(false)}>Associazioni</Link>
       <Link to="/box-sospesa" className={linkCls} onClick={() => setOpen(false)}>Box sospesa</Link>
+      <Link to="/spesa-sospesa" className={linkCls} onClick={() => setOpen(false)}>Spesa Sospesa</Link>
       <Link to="/mie-prenotazioni" className={linkCls} onClick={() => setOpen(false)}>Prenotazioni</Link>
     </>
   );
@@ -864,6 +865,7 @@ function Footer() {
               <li><a href="#come-funziona" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Come funziona</a></li>
               <li><a href="#per-chi" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Per chi è</a></li>
               <li><a href="#mappa" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Mappa</a></li>
+              <li><Link to="/spesa-sospesa" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Spesa Sospesa</Link></li>
               <li><a href="#faq" className="text-sm text-muted-foreground transition-colors hover:text-foreground">FAQ</a></li>
               <li><a href="#scarica" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Scarica l'app</a></li>
               <li><Link to="/privacy" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Privacy Policy</Link></li>
