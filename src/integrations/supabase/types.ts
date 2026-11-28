@@ -14,6 +14,109 @@ export type Database = {
   }
   public: {
     Tables: {
+      crediti_spesa: {
+        Row: {
+          ambiente: string
+          assegnato_at: string | null
+          associazione_id: string | null
+          citta: string
+          codice_qr: string
+          created_at: string
+          donazione_id: string
+          id: string
+          importo_centesimi: number
+          negozio_id: string | null
+          scade_at: string | null
+          stato: string
+          utilizzato_at: string | null
+        }
+        Insert: {
+          ambiente?: string
+          assegnato_at?: string | null
+          associazione_id?: string | null
+          citta: string
+          codice_qr?: string
+          created_at?: string
+          donazione_id: string
+          id?: string
+          importo_centesimi: number
+          negozio_id?: string | null
+          scade_at?: string | null
+          stato?: string
+          utilizzato_at?: string | null
+        }
+        Update: {
+          ambiente?: string
+          assegnato_at?: string | null
+          associazione_id?: string | null
+          citta?: string
+          codice_qr?: string
+          created_at?: string
+          donazione_id?: string
+          id?: string
+          importo_centesimi?: number
+          negozio_id?: string | null
+          scade_at?: string | null
+          stato?: string
+          utilizzato_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crediti_spesa_associazione_id_fkey"
+            columns: ["associazione_id"]
+            isOneToOne: false
+            referencedRelation: "partner_spesa_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crediti_spesa_donazione_id_fkey"
+            columns: ["donazione_id"]
+            isOneToOne: true
+            referencedRelation: "donazioni"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crediti_spesa_negozio_id_fkey"
+            columns: ["negozio_id"]
+            isOneToOne: false
+            referencedRelation: "partner_spesa_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      donazioni: {
+        Row: {
+          ambiente: string
+          citta: string
+          created_at: string
+          id: string
+          importo_centesimi: number
+          stato: string
+          stripe_session_id: string
+          valuta: string
+        }
+        Insert: {
+          ambiente?: string
+          citta: string
+          created_at?: string
+          id?: string
+          importo_centesimi: number
+          stato?: string
+          stripe_session_id: string
+          valuta?: string
+        }
+        Update: {
+          ambiente?: string
+          citta?: string
+          created_at?: string
+          id?: string
+          importo_centesimi?: number
+          stato?: string
+          stripe_session_id?: string
+          valuta?: string
+        }
+        Relationships: []
+      }
       food_boxes: {
         Row: {
           address: string
@@ -110,6 +213,80 @@ export type Database = {
         }
         Relationships: []
       }
+      partner_spesa_accounts: {
+        Row: {
+          attivo: boolean
+          citta: string
+          code_hash: string
+          created_at: string
+          id: string
+          nome: string
+          tipo: string
+        }
+        Insert: {
+          attivo?: boolean
+          citta: string
+          code_hash: string
+          created_at?: string
+          id?: string
+          nome: string
+          tipo: string
+        }
+        Update: {
+          attivo?: boolean
+          citta?: string
+          code_hash?: string
+          created_at?: string
+          id?: string
+          nome?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
+      partner_spesa_login_limits: {
+        Row: {
+          attempts: number
+          key_hash: string
+          window_start: string
+        }
+        Insert: {
+          attempts?: number
+          key_hash: string
+          window_start?: string
+        }
+        Update: {
+          attempts?: number
+          key_hash?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      partner_spesa_sessions: {
+        Row: {
+          expires_at: string
+          partner_id: string
+          token_hash: string
+        }
+        Insert: {
+          expires_at?: string
+          partner_id: string
+          token_hash: string
+        }
+        Update: {
+          expires_at?: string
+          partner_id?: string
+          token_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_spesa_sessions_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partner_spesa_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -204,6 +381,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      assign_spesa_credit: {
+        Args: { p_credit_id: string; p_token: string }
+        Returns: string
+      }
       expire_stale_reservations: { Args: never; Returns: number }
       get_my_reservations: {
         Args: { p_email: string }
@@ -247,6 +428,44 @@ export type Database = {
           reservations_today: number
           suspended_until: string
         }[]
+      }
+      issue_partner_spesa_code: {
+        Args: { p_citta: string; p_nome: string; p_tipo?: string }
+        Returns: {
+          access_code: string
+          partner_id: string
+        }[]
+      }
+      login_partner_spesa: {
+        Args: { p_code: string; p_key: string }
+        Returns: Json
+      }
+      logout_partner_spesa: { Args: { p_token: string }; Returns: undefined }
+      partner_spesa_dashboard: {
+        Args: { p_page?: number; p_token: string }
+        Returns: Json
+      }
+      partner_spesa_identity: {
+        Args: { p_token: string }
+        Returns: {
+          attivo: boolean
+          citta: string
+          code_hash: string
+          created_at: string
+          id: string
+          nome: string
+          tipo: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "partner_spesa_accounts"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      redeem_spesa_credit: {
+        Args: { p_confirm?: boolean; p_qr: string; p_token: string }
+        Returns: Json
       }
       reserve_food_box: {
         Args: {
